@@ -3,47 +3,701 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>67 Frenzy - Privacy Policy</title>
+    <title>67 Frenzy — Tap Only 67! | Number Tapping Arcade Game</title>
+    <meta name="description" content="67 Frenzy – Fast arcade reflex game. Tap only 67 across 30 levels, 3 worlds, frenzy mode, and endless challenge. Free to play on Android!">
+    <meta property="og:title" content="67 Frenzy — Tap Only 67!">
+    <meta property="og:description" content="Fast arcade reflex game with 30 levels, 3 worlds, frenzy mode, and endless challenge.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://daggumalli.github.io/67frenzy-privacy/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="67 Frenzy — Tap Only 67!">
+    <meta name="twitter:description" content="Fast arcade reflex game. 30 levels, 3 worlds, frenzy mode!">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
-        h1 { color: #ff6600; }
-        h2 { color: #444; margin-top: 30px; }
-        p { margin: 10px 0; }
-        .updated { color: #888; font-size: 14px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --orange: #ff6600;
+            --yellow: #ffcc00;
+            --cyan: #00e5ff;
+            --purple: #9b59b6;
+            --dark: #050510;
+            --dark2: #0a0a2e;
+            --text: #e0e0e0;
+            --text-muted: #8888aa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at 30% 20%, rgba(255,102,0,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(155,89,182,0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(0,229,255,0.05) 0%, transparent 60%),
+                        var(--dark);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23ffffff08'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .logo-text {
+            font-size: clamp(80px, 15vw, 140px);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0;
+            letter-spacing: 4px;
+        }
+
+        .logo-6 { color: var(--orange); text-shadow: 0 0 40px rgba(255,102,0,0.5); }
+        .logo-7 { color: var(--yellow); text-shadow: 0 0 40px rgba(255,204,0,0.5); }
+
+        .logo-frenzy {
+            font-size: clamp(30px, 5vw, 50px);
+            font-weight: 900;
+            letter-spacing: 20px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            font-size: clamp(14px, 2.5vw, 20px);
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .hero-desc {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), #ff8833);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255,102,0,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,102,0,0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--cyan);
+        }
+
+        .btn-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Section styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title span {
+            color: var(--orange);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* How to Play */
+        .how-to-play {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .step-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255,102,0,0.05), rgba(155,89,182,0.05));
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255,102,0,0.3);
+            background: linear-gradient(135deg, rgba(255,102,0,0.1), rgba(155,89,182,0.08));
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Game Modes */
+        .modes {
+            background: var(--dark2);
+            padding: 80px 20px;
+        }
+
+        .modes-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .mode-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .mode-card {
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-campaign {
+            background: linear-gradient(135deg, rgba(255,102,0,0.15), rgba(255,102,0,0.05));
+            border: 1px solid rgba(255,102,0,0.2);
+        }
+
+        .mode-frenzy {
+            background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(255,204,0,0.05));
+            border: 1px solid rgba(255,204,0,0.2);
+        }
+
+        .mode-endless {
+            background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(0,229,255,0.05));
+            border: 1px solid rgba(0,229,255,0.2);
+        }
+
+        .mode-emoji {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .mode-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .mode-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Worlds */
+        .worlds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .worlds-grid { grid-template-columns: 1fr; }
+        }
+
+        .world-card {
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .world-space { background: linear-gradient(180deg, #0a0a3e, #050520); border: 1px solid #1a1a5e; }
+        .world-neon { background: linear-gradient(180deg, #1a0a3e, #0a0520); border: 1px solid #3a1a6e; }
+        .world-void { background: linear-gradient(180deg, #200a0a, #100505); border: 1px solid #4a1a1a; }
+
+        .world-emoji { font-size: 40px; margin-bottom: 10px; }
+        .world-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .world-levels { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+        .world-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* Power-ups */
+        .powerups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .powerup-card {
+            padding: 24px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .powerup-icon { font-size: 40px; margin-bottom: 10px; }
+        .powerup-name { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .powerup-desc { font-size: 14px; color: var(--text-muted); }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat-num {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 900;
+            color: var(--orange);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Download Section */
+        .download {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255,102,0,0.1), transparent 70%),
+                        var(--dark2);
+        }
+
+        .download .section-title {
+            margin-bottom: 20px;
+        }
+
+        .download-desc {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .platforms {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .platform-badge.active {
+            background: var(--orange);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--orange); }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-anim { animation: float 3s ease-in-out infinite; }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 40px rgba(255,102,0,0.5); }
+            50% { text-shadow: 0 0 60px rgba(255,102,0,0.8), 0 0 80px rgba(255,102,0,0.3); }
+        }
+
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            section { padding: 60px 16px; }
+            .logo-frenzy { letter-spacing: 10px; }
+            .steps { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .mode-cards { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
-    <h1>Privacy Policy — 67 Frenzy</h1>
-    <p class="updated">Last updated: February 25, 2026</p>
 
-    <h2>Overview</h2>
-    <p>67 Frenzy ("the Game") is developed by Srikanth Daggumalli. Your privacy is important to us. This policy explains how the Game handles your information.</p>
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo-text float-anim">
+            <span class="logo-6 pulse-glow">6</span><span class="logo-7 pulse-glow">7</span>
+        </div>
+        <div class="logo-frenzy">FRENZY</div>
+        <p class="tagline">30 Levels &bull; 3 Worlds &bull; Tap Only 67</p>
+        <p class="hero-desc">
+            Think you've got fast fingers? Tap every 67 you see, dodge the decoys, and unleash Frenzy Mode!
+            A fast-paced number tapping arcade game that will test your reflexes.
+        </p>
+        <div class="cta-buttons">
+            <a href="#download" class="btn btn-primary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                Get on Google Play
+            </a>
+            <a href="#how-to-play" class="btn btn-secondary">How to Play</a>
+        </div>
+    </div>
+</section>
 
-    <h2>Data Collection</h2>
-    <p>67 Frenzy does <strong>not</strong> collect, store, or transmit any personal data. The Game:</p>
-    <ul>
-        <li>Does not require an internet connection</li>
-        <li>Does not collect personal information</li>
-        <li>Does not use analytics or tracking tools</li>
-        <li>Does not use cookies</li>
-        <li>Does not share data with third parties</li>
-    </ul>
+<!-- Stats -->
+<div class="stats">
+    <div>
+        <div class="stat-num">30</div>
+        <div class="stat-label">Levels</div>
+    </div>
+    <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Worlds</div>
+    </div>
+    <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Power-ups</div>
+    </div>
+    <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Offline</div>
+    </div>
+</div>
 
-    <h2>Local Storage</h2>
-    <p>The Game saves your progress (level, score, achievements) locally on your device using standard device storage. This data never leaves your device and is not accessible to us or any third party.</p>
+<!-- How to Play -->
+<section class="how-to-play" id="how-to-play">
+    <h2 class="section-title">How to <span>Play</span></h2>
+    <p class="section-subtitle">Simple to learn, hard to master. Can you beat all 30 levels?</p>
+    <div class="steps">
+        <div class="step">
+            <div class="step-icon">👀</div>
+            <div class="step-title">Spot the 67</div>
+            <div class="step-desc">Numbers flash on screen. Your job? Tap ONLY the tiles showing 67. Sounds easy, right?</div>
+        </div>
+        <div class="step">
+            <div class="step-icon">🚫</div>
+            <div class="step-title">Dodge Decoys</div>
+            <div class="step-desc">Watch out for look-alikes like 76, 37, 61, and 674. Tap wrong and you lose a life!</div>
+        </div>
+        <div class="step">
+            <div class="step-icon">🔥</div>
+            <div class="step-title">Build Combos</div>
+            <div class="step-desc">Hit 5 correct tiles in a row to trigger Frenzy Mode — everything goes golden for massive points!</div>
+        </div>
+        <div class="step">
+            <div class="step-icon">🏆</div>
+            <div class="step-title">Beat All 30</div>
+            <div class="step-desc">Progress through Space, Neon City, and The Void. Each world brings new challenges and faster tiles.</div>
+        </div>
+    </div>
+</section>
 
-    <h2>Children's Privacy</h2>
-    <p>The Game does not knowingly collect any personal information from anyone, including children under the age of 13. Since no data is collected, no special provisions are necessary.</p>
+<!-- Game Modes -->
+<div class="modes">
+    <div class="modes-inner">
+        <h2 class="section-title">Game <span>Modes</span></h2>
+        <p class="section-subtitle">Three ways to play — from structured campaign to infinite chaos</p>
+        <div class="mode-cards">
+            <div class="mode-card mode-campaign">
+                <div class="mode-emoji">🎯</div>
+                <div class="mode-title">Campaign</div>
+                <div class="mode-desc">30 handcrafted levels across 3 unique worlds. Each level introduces new tile types, faster speeds, and trickier decoys. Boss fights every 10 levels!</div>
+            </div>
+            <div class="mode-card mode-frenzy">
+                <div class="mode-emoji">🔥</div>
+                <div class="mode-title">Frenzy Mode</div>
+                <div class="mode-desc">Hit 5 correct tiles in a row and everything goes golden! Every tap scores big during Frenzy. Can you keep the streak alive?</div>
+            </div>
+            <div class="mode-card mode-endless">
+                <div class="mode-emoji">♾️</div>
+                <div class="mode-title">Endless</div>
+                <div class="mode-desc">No levels, no limits. The difficulty ramps up continuously. How long can you survive? Compete for the highest score!</div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <h2>Third-Party Services</h2>
-    <p>The Game does not integrate any third-party services, advertising networks, or analytics platforms.</p>
+<!-- Worlds -->
+<section>
+    <h2 class="section-title">3 <span>Worlds</span></h2>
+    <p class="section-subtitle">Journey through visually stunning environments</p>
+    <div class="worlds-grid">
+        <div class="world-card world-space">
+            <div class="world-emoji">🚀</div>
+            <div class="world-name">Space</div>
+            <div class="world-levels">Levels 1 — 10</div>
+            <div class="world-desc">Begin your journey among the stars. Learn the basics as tiles float through a cosmic starfield.</div>
+        </div>
+        <div class="world-card world-neon">
+            <div class="world-emoji">🌆</div>
+            <div class="world-name">Neon City</div>
+            <div class="world-levels">Levels 11 — 20</div>
+            <div class="world-desc">Neon lights and faster action. New tile types and rival numbers push your reflexes to the limit.</div>
+        </div>
+        <div class="world-card world-void">
+            <div class="world-emoji">🕳️</div>
+            <div class="world-name">The Void</div>
+            <div class="world-levels">Levels 21 — 30</div>
+            <div class="world-desc">The ultimate challenge. Minimal visibility, maximum speed. Only the best survive The Void.</div>
+        </div>
+    </div>
+</section>
 
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+<!-- Power-ups -->
+<section>
+    <h2 class="section-title"><span>Power</span>-ups</h2>
+    <p class="section-subtitle">Equip power-ups before each level to gain an edge</p>
+    <div class="powerups-grid">
+        <div class="powerup-card">
+            <div class="powerup-icon">🧊</div>
+            <div class="powerup-name">Freeze</div>
+            <div class="powerup-desc">Slow down time. Tiles appear slower, giving you more time to think.</div>
+        </div>
+        <div class="powerup-card">
+            <div class="powerup-icon">🛡️</div>
+            <div class="powerup-name">Shield</div>
+            <div class="powerup-desc">Block one wrong tap. Protects you from losing a life on your next mistake.</div>
+        </div>
+        <div class="powerup-card">
+            <div class="powerup-icon">✨</div>
+            <div class="powerup-name">Double Points</div>
+            <div class="powerup-desc">Every correct tap scores 2x. Stack with Frenzy Mode for massive points!</div>
+        </div>
+        <div class="powerup-card">
+            <div class="powerup-icon">🧲</div>
+            <div class="powerup-name">Magnet</div>
+            <div class="powerup-desc">Auto-attract nearby 67 tiles. Guaranteed correct tiles for a limited time.</div>
+        </div>
+    </div>
+</section>
 
-    <h2>Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-    <p><strong>Email:</strong> srikanthdaggumalli@gmail.com</p>
+<!-- Features -->
+<section>
+    <h2 class="section-title">Packed with <span>Features</span></h2>
+    <p class="section-subtitle">Everything you need for hours of addictive gameplay</p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <div class="feature-title">Gen-Z Slang Reactions</div>
+            <div class="feature-desc">Get roasted when you miss! Fun reactions like "Bruh", "No cap", and "Slay" pop up as you play.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔊</div>
+            <div class="feature-title">Voice Effects & Music</div>
+            <div class="feature-desc">Voice callouts, sound effects, and procedural music that changes with each world.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏅</div>
+            <div class="feature-title">Achievements & Badges</div>
+            <div class="feature-desc">Unlock milestones, earn XP, and level up your player rank from Rookie to 67 Legend.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <div class="feature-title">Daily Challenges</div>
+            <div class="feature-desc">New challenges every day. Complete them to earn bonus coins and build your streak.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-title">100% Offline & Private</div>
+            <div class="feature-desc">No internet required. No ads. No data collection. Your game, your device, your privacy.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Energy System</div>
+            <div class="feature-desc">Energy refills over time with daily rewards. Strategic play keeps you coming back.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Download -->
+<section class="download" id="download">
+    <h2 class="section-title">Ready to <span>Play?</span></h2>
+    <p class="download-desc">Download 67 Frenzy and see how far you can go!</p>
+    <div class="cta-buttons" style="margin-bottom: 30px;">
+        <a href="#" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+            Google Play (Coming Soon)
+        </a>
+    </div>
+    <div class="platforms">
+        <div class="platform-badge active">Android</div>
+        <div class="platform-badge">iOS — Coming Soon</div>
+        <div class="platform-badge">Web — Coming Soon</div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:playwabisabi@gmail.com">Contact Us</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Srikanth Daggumalli. All rights reserved.</p>
+    <p class="footer-copy" style="margin-top: 8px; font-size: 12px;">67 Frenzy is a product of Play Wabi Sabi</p>
+</footer>
 
 </body>
 </html>
